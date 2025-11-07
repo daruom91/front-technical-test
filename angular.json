@@ -29,7 +29,10 @@
 								"input": "public"
 							}
 						],
-						"styles": ["src/styles.scss"],
+						"styles": [
+              "@angular/material/prebuilt-themes/azure-blue.css",
+              "src/styles.scss"
+            ],
 						"scripts": []
 					},
 					"configurations": {
@@ -61,7 +64,7 @@
 					"options": {
 						"proxyConfig": "proxy.conf.json",
 						"buildTarget": "angular-technical-test:build:development",
-						"port": 8080
+						"port": 4200
 					},
 					"configurations": {
 						"production": {
@@ -89,7 +92,10 @@
 								"input": "public"
 							}
 						],
-						"styles": ["src/styles.scss"],
+						"styles": [
+              "@angular/material/prebuilt-themes/azure-blue.css",
+              "src/styles.scss"
+            ],
 						"scripts": []
 					}
 				},
@@ -103,6 +109,9 @@
 		}
 	},
 	"cli": {
-		"schematicCollections": ["angular-eslint"]
+    "schematicCollections": [
+      "angular-eslint"
+    ],
+    "analytics": "5b3521df-11df-4f5e-962b-d83a3dd0d47a"
 	}
 }

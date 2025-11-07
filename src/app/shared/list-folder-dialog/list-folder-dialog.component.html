@@ -1,0 +1,18 @@
+<div>
+	<mat-dialog-content>
+		<h1>List folder dialog</h1>
+		<mat-form-field>
+			<mat-label>Choose a folder</mat-label>
+			<mat-select [(ngModel)]="folderId" required>
+				@for (folder of folders; track folder) {
+				<mat-option [value]="folder.id">{{folder.name}}</mat-option>
+				}
+			</mat-select>
+		</mat-form-field>
+	</mat-dialog-content>
+
+	<mat-dialog-actions>
+		<button mat-button (click)="close()">Cancel</button>
+		<button mat-button (click)="submit()" cdkFocusInitial>Choose</button>
+	</mat-dialog-actions>
+</div>

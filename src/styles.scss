@@ -1,11 +1,51 @@
+@use '@angular/material' as mat;
+
 html,
 body {
 	height: 100%;
 }
-
 body {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 30px;
+	margin: 0;
+	font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.error-snackbar {
+	color: #ffffff;
+	background: #d32f2f;
+}
+.success-snackbar {
+	color: #ffffff;
+	background: #43a047;
+}
+
+.mat-mdc-snack-bar-container.success-snackbar {
+	--mdc-snackbar-container-color: #43a047;
+	--mdc-snackbar-supporting-text-color: #ffffff;
+}
+.mat-mdc-snack-bar-container.error-snackbar {
+	--mdc-snackbar-container-color: #d32f2f;
+	--mdc-snackbar-supporting-text-color: #ffffff;
+}
+.mat-mdc-snack-bar-container.success-snackbar .mat-mdc-snack-bar-action,
+.mat-mdc-snack-bar-container.error-snackbar .mat-mdc-snack-bar-action {
+	color: #ffffff;
+}
+
+// Customize the entire app. Change :root to your selector if you want to scope the styles.
+:root {
+	@include mat.progress-spinner-overrides(
+		(
+			active-indicator-color: orange,
+		)
+	);
+}
+
+.w-100 {
+	width: 100% !important;
+}
+
+.title {
+	font-size: 24px;
+	font-weight: 500;
+	color: #212121;
 }

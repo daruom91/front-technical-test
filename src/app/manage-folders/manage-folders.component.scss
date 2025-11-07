@@ -1,0 +1,21 @@
+@use '@angular/material' as mat;
+
+// Customize the entire app. Change :root to your selector if you want to scope the styles.
+:root {
+	@include mat.button-overrides(
+		(
+			filled-container-color: orange,
+			filled-label-text-color: red,
+		)
+	);
+}
+/* Link styling for name cell */
+.table-link {
+  color: #1976d2; /* Material primary blue default */
+  text-decoration: none;
+  cursor: pointer;
+}
+.table-link:hover,
+.table-link:focus {
+  text-decoration: underline;
+}

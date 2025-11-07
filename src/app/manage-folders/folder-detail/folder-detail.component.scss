@@ -1,0 +1,73 @@
+@use '@angular/material' as mat;
+
+.folder-detail {
+	padding: 16px;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.back-link {
+	color: #1976d2;
+	text-decoration: none;
+	cursor: pointer;
+}
+.back-link:hover,
+.back-link:focus {
+	text-decoration: underline;
+}
+
+.items-list {
+	width: 100%;
+}
+
+.item-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.item-name {
+	color: #1976d2;
+	text-decoration: none;
+	cursor: pointer;
+}
+.item-name:hover,
+.item-name:focus {
+	text-decoration: underline;
+}
+
+.spacer {
+	flex: 1 1 auto;
+}
+
+.empty {
+	color: #666;
+	font-style: italic;
+	padding: 12px 0;
+}
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.hint {
+	color: #666;
+	font-size: 0.9rem;
+	margin-top: 4px;
+}
+
+.breadcrumb-item {
+	cursor: pointer;
+	color: #612be8;
+	text-decoration: none;
+}
+.breadcrumb-item:hover,
+.breadcrumb-item:focus {
+	text-decoration: underline;
+}
