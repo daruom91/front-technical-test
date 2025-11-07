@@ -3,8 +3,8 @@ export interface Folder {
 	parentId: string | null;
 	name: string;
 	folder: boolean;
-	creation: string;
-	modification: string;
+	creation?: string;
+	modification?: string;
 	filePath?: string;
 	mimeType?: string;
 	size?: number;

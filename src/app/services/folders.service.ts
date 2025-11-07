@@ -76,7 +76,6 @@ export class FoldersService {
 	}
 	openFolder(folder: Folder) {
 		this.setSelectedFolder(folder);
-		localStorage.setItem('currentFolder', JSON.stringify(folder));
 		this.router.navigate(['/folders', folder.id, folder.name]);
 	}
 }

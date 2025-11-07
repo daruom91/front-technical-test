@@ -34,12 +34,20 @@ export class FolderDetailComponent implements OnInit, OnDestroy {
 	readonly dialog = inject(MatDialog);
 	readonly _snackbar = inject(MatSnackBar);
 	id = this.route.snapshot.paramMap.get('id');
+	name = this.route.snapshot.paramMap.get('name');
 	private destroy$ = new Subject<void>();
 	items: Folder[] = [];
 	error = '';
 	paths: Folder[] = [];
+	folder: Folder | null = null;
 
 	ngOnInit(): void {
+		this.folder = {
+			id: this.id || '',
+			name: this.name || '',
+			folder: true,
+			parentId: null,
+		};
 		this.loadItems();
 		this.retrievePath();
 		this.foldersService.currentFolder$
@@ -189,9 +197,22 @@ export class FolderDetailComponent implements OnInit, OnDestroy {
 			}
 		});
 	}
+
+	openFolderForm(): void {
+		const dialogRef = this.dialog.open(FolderFormComponent, {
+			data: {
+				folder: this.folder,
+			},
+		});
+
+		dialogRef.afterClosed().subscribe(result => {
+			if (result !== undefined) {
+				this.foldersService.setCurrentFolder(result);
+			}
+		});
+	}
 	ngOnDestroy(): void {
 		this.destroy$.next();
 		this.destroy$.complete();
-		localStorage.removeItem('currentFolder');
 	}
 }

@@ -71,3 +71,9 @@
 .breadcrumb-item:focus {
 	text-decoration: underline;
 }
+
+.actions {
+	display: flex;
+	align-items: start;
+	gap: 12px;
+}

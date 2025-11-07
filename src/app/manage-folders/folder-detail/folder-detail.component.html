@@ -11,7 +11,7 @@
 			</span>
 		</nav>
 	</div>
-	<div>
+	<div class="actions">
 		<div>
 			<input
 				#fileInput
@@ -25,21 +25,32 @@
 			</button>
 			<div class="hint">Supports multiple files. Max 10MB each.</div>
 		</div>
+
+		<button
+			mat-flat-button
+			class="sidebar__button"
+			type="button"
+			(click)="openFolderForm()">
+			New Folder {{folder && folder.name ? `in ${folder.name}`: ''}}
+		</button>
 	</div>
 	<hr />
 	<mat-list class="items-list" *ngIf="items.length; else empty">
 		<mat-list-item *ngFor="let item of items" class="item-row">
 			<mat-icon matListIcon>{{ getItemIcon(item) }}</mat-icon>
-			<a class="item-name" (click)="openItem(item)">{{ item.name }}</a>
+			<a
+				class="item-name"
+				title="Open {{ item.folder ? 'folder' : 'file' }}"
+				(click)="openItem(item)"
+				>{{ item.name }}</a
+			>
+			<span class="spacer"></span>
 
-			<button
-				mat-icon-button
-				[matMenuTriggerFor]="menu"
-				aria-label="Item actions">
+			<button mat-icon-button [matMenuTriggerFor]="menu">
 				<mat-icon>more_vert</mat-icon>
 			</button>
 			<mat-menu #menu="matMenu">
-				<button mat-menu-item (click)="download(item)">
+				<button mat-menu-item (click)="download(item)" [disabled]="item.folder">
 					<mat-icon>download</mat-icon>
 					<span>Download</span>
 				</button>

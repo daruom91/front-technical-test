@@ -28,12 +28,6 @@ export class SidebarComponent implements OnInit, OnDestroy {
 	folder: Folder | null = null;
 	private destroy$ = new Subject<void>();
 
-	constructor() {
-		const currentFolder = localStorage.getItem('currentFolder');
-		if (currentFolder) {
-			this.folder = JSON.parse(currentFolder);
-		}
-	}
 	ngOnInit(): void {
 		this.foldersService.selectedFolder$
 			.pipe(takeUntil(this.destroy$))
